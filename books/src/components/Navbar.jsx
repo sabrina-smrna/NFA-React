@@ -1,62 +1,46 @@
-import { Link, NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 function Navbar() {
   return (
-    <header className="d-flex flex-wrap align-items-center justify-content-between py-3 mb-4 border-bottom">
-      <div className="col-md-3 mb-2 mb-md-0">
-        <Link
-          to="/"
-          className="d-inline-flex align-items-center link-body-emphasis text-decoration-none"
-        >
-          <i
-            className="fa-solid fa-book-open-reader"
-            style={{ color: "#5b83c8", fontSize: "35px" }}
-          />
-          <span className="ms-2 fs-4 fw-bold">Bookstore</span>
-        </Link>
+    <header className="d-flex flex-wrap align-items-center justify-content-between py-3 mb-4 border-bottom container-fluid px-5">
+      <div className="d-flex align-items-center">
+        <i
+          className="fa-solid fa-book-open-reader"
+          style={{ color: "#5b83c8", fontSize: "30px" }}
+        />
+        <span className="ms-2 fs-4 fw-bold">Bookstore</span>
       </div>
 
       <ul className="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
         <li>
-          <NavLink
-            to="/"
-            end
-            className={({ isActive }) =>
-              `nav-link px-3 ${isActive ? "fw-bold text-primary" : ""}`
-            }
-          >
+          <NavLink to="/" end className="nav-link px-3">
             Home
           </NavLink>
         </li>
         <li>
-          <NavLink
-            to="/team"
-            className={({ isActive }) =>
-              `nav-link px-3 ${isActive ? "fw-bold text-primary" : ""}`
-            }
-          >
+          <NavLink to="/book" className="nav-link px-3">
+            Book
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/team" className="nav-link px-3">
             Team
           </NavLink>
         </li>
         <li>
-          <NavLink
-            to="/contact"
-            className={({ isActive }) =>
-              `nav-link px-3 ${isActive ? "fw-bold text-primary" : ""}`
-            }
-          >
+          <NavLink to="/contact" className="nav-link px-3">
             Contact
           </NavLink>
         </li>
       </ul>
 
-      <div className="col-md-3 text-end">
-        <button type="button" className="btn btn-outline-primary me-2">
+      <div className="text-end">
+        <NavLink to="/login" className="btn btn-outline-primary me-2">
           Login
-        </button>
-        <button type="button" className="btn btn-primary">
+        </NavLink>
+        <NavLink to="/register" className="btn btn-primary">
           Sign-up
-        </button>
+        </NavLink>
       </div>
     </header>
   );
